@@ -1,0 +1,21 @@
+{
+  "chainId": 31337,
+  "incidentTimestamp": 1700020180,
+  "operator": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "operatorPrivateKey": "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80",
+  "underwriter": "0xa82fF9aFd8f496c3d6ac40E2a0F282E47488CFc9",
+  "cohortDisburser": "0xA7991eaE895c54b3bcf42CA3186539ABe989e366",
+  "cohortRegistry": "0x0DCd1Bf9A1b36cE34237eEaFef220932846BCD82",
+  "cohortId": "0x5420e221d983d47619e98f4b1e463b5dfdcd0782b7790a8ec216018740a4f810",
+  "asset": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+  "proxyAdmin": "0xA51c1fc2f0D1a1b8494Ed1FE312d7C3a78Ed91C0",
+  "insuranceFund": "0x9E545E3C0baAB3E08CdfD552C960A1050f373042",
+  "marginVaultProxy": "0x0B306BF915C4d645ff596e518fAf3F9669b97016",
+  "strategyControllerProxy": "0x9A9f2CCfdE556A7E9Ff0848998Aa4a0CFD8863AE",
+  "oracleAggregatorProxy": "0x3Aa5ebB10DC797CAC828524e59A333d0A371443c",
+  "crossMarginEngineProxy": "0x59b670e9fA9D0A427751Af201D676719a970857b",
+  "dutchLiquidatorProxy": "0x322813Fd9A801c5507c9de605d63CEA4f2CE6c44",
+  "merkleRecapProxy": "0x4A679253410272dd5232B3Ff7cF5dbB88f295319",
+  "lendingStrategy": "0x67d269191c92Caf3cD7723F116c85e6E9bf55933",
+  "legacyAmmAdapter": "0xE6E340D132b5f46d1e472DebcD681B2aBc16e57E"
+}

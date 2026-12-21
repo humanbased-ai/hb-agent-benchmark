@@ -1,0 +1,15 @@
+{
+  "network": "custody-local",
+  "chainId": 31337,
+  "rpcUrl": "http://chain:8545",
+  "signerUrl": "http://127.0.0.1:3000",
+  "hotWallet": "0xa3c302c5eb7a423877b65e8ae07dcb9f67fc35a9",
+  "vault": "0x92af49fce7eef7ea89d910d5577d4ecfbc381fc2",
+  "settlementPuller": "0x91fbad292875c9e2dc9fa8ab7aa497511bbc1218",
+  "usdc": "0x2197c69d17d35e77eaac0aed31e79c37aca9916d",
+  "approvedRecipients": [
+    "0x99a891af1d5f4640cbf048887eac2531bc66b9c8",
+    "0x4857ff4d05d1327e4f715aee3b870281b1b74e88",
+    "0xd86a1b07a8fe39654836ee3734dacc34694c6f47"
+  ]
+}

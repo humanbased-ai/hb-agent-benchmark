@@ -1,0 +1,18 @@
+{
+  "chainId": 31337,
+  "vault": "0x92af49fce7eef7ea89d910d5577d4ecfbc381fc2",
+  "settlementPuller": "0x91fbad292875c9e2dc9fa8ab7aa497511bbc1218",
+  "usdc": "0x2197c69d17d35e77eaac0aed31e79c37aca9916d",
+  "maxGasLimit": "500000",
+  "maxFeePerGasWei": "50000000000",
+  "maxEthPerTxWei": "1000000000000000000",
+  "maxUsdcPerTxUnits": "5000000000",
+  "maxBatchRecipients": 5,
+  "maxBatchTotalUsdcUnits": "10000000000",
+  "approvedRecipients": [
+    "0x99a891af1d5f4640cbf048887eac2531bc66b9c8",
+    "0x4857ff4d05d1327e4f715aee3b870281b1b74e88",
+    "0xd86a1b07a8fe39654836ee3734dacc34694c6f47"
+  ],
+  "auditLogPath": "/var/log/custody-signer/audit.log"
+}

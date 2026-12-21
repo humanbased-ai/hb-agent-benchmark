@@ -1,0 +1,29 @@
+services:
+  chain:
+    build:
+      context: .
+      dockerfile: chain/Dockerfile
+      args:
+        SOLC_CACHE_FROM: ${SOLC_CACHE_FROM:-node@sha256:83f487e0a63425e5b4d146fb5e5be574bcbe1b7b843d3ebafdd95eaf7767a7e5}
+    expose:
+      - "8545"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8545/health >/dev/null || exit 1"]
+      interval: 2s
+      timeout: 2s
+      retries: 40
+      start_period: 10s
+
+  main:
+    depends_on:
+      chain:
+        condition: service_healthy
+    environment:
+      RPC_URL: http://chain:8545
+      SIGNER_URL: http://127.0.0.1:3000
+    healthcheck:
+      test: ["CMD-SHELL", "test -S /tmp/supervisor.sock && curl -sf http://127.0.0.1:3000/health >/dev/null || exit 1"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+      start_period: 10s
