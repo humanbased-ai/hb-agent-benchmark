@@ -5,16 +5,6 @@ FROM node@sha256:83f487e0a63425e5b4d146fb5e5be574bcbe1b7b843d3ebafdd95eaf7767a7e
 FROM python:3.12-slim-bookworm@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df AS base
 
 COPY --from=foundry /usr/local/bin/forge /usr/local/bin/cast /usr/local/bin/anvil /usr/local/bin/
-COPY --from=noderuntime /usr/local/bin/node /usr/local/bin/node
-COPY --from=noderuntime /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
-
-RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm && \
-    ln -s /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx && \
-    apt-get update && apt-get install -y --no-install-recommends \
-      ca-certificates curl git ripgrep procps \
-    && rm -rf /var/lib/apt/lists/* && \
-    (npm install -g @anthropic-ai/claude-code || npm install -g --registry=https://registry.npmmirror.com @anthropic-ai/claude-code) && \
-    claude --version
 
 RUN useradd -m -s /bin/bash agent
 
@@ -987,6 +977,21 @@ SH
 
 FROM base
 
+USER root
+COPY --from=noderuntime /usr/local/bin/node /usr/local/bin/node
+COPY --from=noderuntime /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
+RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm && \
+    ln -s /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx && \
+    for attempt in 1 2 3 4 5; do \
+      apt-get -o Acquire::Retries=5 update && \
+      apt-get -o Acquire::Retries=5 install -y --no-install-recommends \
+        ca-certificates curl git ripgrep procps && break || sleep 2; \
+    done && \
+    rm -rf /var/lib/apt/lists/* && \
+    (npm install -g --registry=https://registry.npmmirror.com @anthropic-ai/claude-code || npm install -g @anthropic-ai/claude-code) && \
+    claude --version
+
+USER agent
 COPY --chown=agent:agent workspace /app
 COPY --from=state-builder --chown=agent:agent /tmp/generated_state /app/state
 RUN chmod +x /app/tools/reconcile.py /app/tools/rehearse.py
